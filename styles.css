@@ -1,0 +1,174 @@
+:root {
+  --bg-page: #ffe300;
+  --bg-surface: transparent;
+  --border-subtle: rgba(17, 24, 39, 0.15);
+  --text-primary: #111827;
+  --text-secondary: #1f2937;
+  --text-muted: #374151;
+  --button-bg: #000000;
+  --button-bg-hover: #171717;
+  --button-text: #ffffff;
+  --status-bg: rgba(17, 24, 39, 0.08);
+  --status-border: rgba(17, 24, 39, 0.16);
+  --focus-ring: #111827;
+  --target-size: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.page {
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block-start: max(1.5rem, env(safe-area-inset-top, 0px));
+  padding-block-end: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  padding-inline-start: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
+  container: page / inline-size;
+}
+
+.card {
+  inline-size: 100%;
+  max-inline-size: 25rem;
+  background-color: var(--bg-surface);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-logo {
+  inline-size: 8rem;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.app-description {
+  margin: 0;
+  max-inline-size: 34ch;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.redirect-status {
+  margin: 0;
+  inline-size: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0;
+  background-color: var(--status-bg);
+  border: 1px solid var(--status-border);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.redirect-status[hidden] {
+  display: none;
+}
+
+.store-actions {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: max(var(--target-size), 3.375rem);
+  padding: 0.625rem 1.125rem;
+  border-radius: 0;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  text-decoration: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background-color 120ms ease;
+}
+
+.store-button:hover {
+  background-color: var(--button-bg-hover);
+}
+
+.store-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.store-icon {
+  flex-shrink: 0;
+}
+
+.store-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.store-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.store-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@container page (inline-size >= 30rem) {
+  .card {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-button {
+    transition: none;
+  }
+}
